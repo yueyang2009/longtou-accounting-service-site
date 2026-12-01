@@ -151,12 +151,12 @@ function DashboardPreview() {
                     <p className="text-sm font-bold text-[#d9c7a5]">风险雷达</p>
                     <p className="text-xs text-white/55">前置识别</p>
                   </div>
-                  <div className="mt-5 grid grid-cols-4 gap-2">
+                  <div className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-4">
                     {riskItems.map((item, index) => (
                       <span
                         key={item}
                         className={[
-                          "dashboard-risk-cell cockpit-risk-cell flex h-9 items-center justify-center border text-[11px]",
+                          "dashboard-risk-cell cockpit-risk-cell flex h-9 items-center justify-center whitespace-nowrap border px-1.5 text-[11px]",
                           index % 5 === 0
                             ? "border-[#d9c7a5]/45 bg-[#d9c7a5]/18 text-[#f2e7d2]"
                             : index % 3 === 0

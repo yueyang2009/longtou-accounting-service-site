@@ -517,3 +517,47 @@ html[data-theme="warm"] article h2 {
 html[data-theme="warm"] article span[class*="bg-brand-gold"] {
   background: rgb(var(--brand-gold)) !important;
 }
+
+/* ── 修复浅色/暖白主题下：Hero 右侧深色「经营决策中枢」卡片内文字被压成深色的问题 ── */
+html[data-theme="slate"] .private-hero .private-cockpit,
+html[data-theme="warm"] .private-hero .private-cockpit {
+  color: #ffffff !important;
+}
+
+html[data-theme="slate"] .private-hero .private-cockpit .text-white,
+html[data-theme="warm"] .private-hero .private-cockpit .text-white {
+  color: #ffffff !important;
+}
+
+html[data-theme="slate"] .private-hero .private-cockpit [class*="text-white/"],
+html[data-theme="warm"] .private-hero .private-cockpit [class*="text-white/"] {
+  color: rgba(255, 255, 255, 0.76) !important;
+}
+
+html[data-theme="slate"] .private-hero .private-cockpit [class*="text-[#d9c7a5]"],
+html[data-theme="warm"] .private-hero .private-cockpit [class*="text-[#d9c7a5]"],
+html[data-theme="slate"] .private-hero .private-cockpit [class*="text-[#e9d9bc]"],
+html[data-theme="warm"] .private-hero .private-cockpit [class*="text-[#e9d9bc]"] {
+  color: #e9d9bc !important;
+}
+
+html[data-theme="slate"] .private-hero .private-cockpit p,
+html[data-theme="warm"] .private-hero .private-cockpit p {
+  color: rgba(255, 255, 255, 0.82) !important;
+}
+
+html[data-theme="slate"] .private-hero .private-cockpit p[class*="text-[#d9c7a5]"],
+html[data-theme="warm"] .private-hero .private-cockpit p[class*="text-[#d9c7a5]"] {
+  color: #e9d9bc !important;
+}
+
+html[data-theme="slate"] .private-hero .private-cockpit p.text-4xl,
+html[data-theme="warm"] .private-hero .private-cockpit p.text-4xl {
+  color: #ffffff !important;
+}
+
+/* ── 修复浅色/暖白主题下：移动端顶栏汉堡按钮在浅底上变成白色看不见 ── */
+html[data-theme="slate"] header button span[class*="bg-white"],
+html[data-theme="warm"] header button span[class*="bg-white"] {
+  background-color: rgb(var(--brand-ink)) !important;
+}

@@ -226,7 +226,7 @@ export function LeadFormLive() {
             <input
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="如：{{PERSON_vs7u6j24}}"
+              placeholder="如：张总 / 王先生"
               autoComplete="name"
               className="h-12 w-full rounded-lg border border-brand-line bg-brand-soft px-4 text-base text-brand-ink outline-none focus:border-brand-gold"
             />

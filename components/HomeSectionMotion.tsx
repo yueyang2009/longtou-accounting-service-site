@@ -34,20 +34,15 @@ export function HomeSectionMotion({
       (entries) => {
         entries.forEach((entry) => {
           const section = entry.target as HTMLElement;
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.85) {
             section.classList.add("is-section-active");
             section.classList.remove("is-section-past");
-          } else if (entry.boundingClientRect.top < 0) {
-            section.classList.add("is-section-past");
-            section.classList.remove("is-section-active");
-          } else {
-            section.classList.remove("is-section-active", "is-section-past");
           }
         });
       },
       {
-        threshold: [0.18, 0.36, 0.58],
-        rootMargin: "-18% 0px -22% 0px",
+        threshold: 0.02,
+        rootMargin: "0px 0px -8% 0px",
       }
     );
 

@@ -53,10 +53,10 @@ export function HomeBusinessHero({ dashboard }: { dashboard: ReactNode }) {
             微信与电话同号 ｜ 郑州国际路 60 号国家知识产权大厦 11 层 ｜{" "}
             <Link
               href="/why-annual-advisor"
-              className="underline decoration-white/30 underline-offset-4 transition hover:text-[#d9c7a5]"
+              className="inline-flex items-center gap-1 whitespace-nowrap underline decoration-white/30 underline-offset-4 transition hover:text-[#d9c7a5]"
             >
               先看年度顾问具体做什么
-              <ArrowRight className="ml-1 inline h-3.5 w-3.5" />
+              <ArrowRight className="h-3.5 w-3.5 shrink-0" />
             </Link>
           </p>
         </div>

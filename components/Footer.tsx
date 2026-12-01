@@ -110,7 +110,7 @@ export function Footer() {
 
       {/* ── 版权与免责 ── */}
       <div className="border-t border-white/8">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-7 text-xs leading-6 text-white/55 md:flex-row md:items-center md:justify-between lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 pt-7 pb-20 text-xs leading-6 text-white/55 md:flex-row md:items-center md:justify-between lg:px-8 lg:pb-12">
           <p>© {year} 河南龙头会计服务有限公司 · 财税建议仅供参考，不构成具体承诺，以实际服务协议为准。</p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <Link href="/faq" className="transition hover:text-white">财税问答</Link>
