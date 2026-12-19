@@ -127,7 +127,7 @@ const advisorMembers: AdvisorMember[] = [
   {
     name: "陈媛媛",
     title: "高端财税事业部 高级顾问",
-    credential: "税务师 / 5年一线财税服务经验",
+    credential: "税务师",
     focus: "高新技术企业认定全流程辅导、工商财税疑难与历史遗留处理、稽查应对、税务风险排查及合规税负规划",
     avatar: `${assetBasePath}/images/team/chen-yuanyuan.webp`
   },
