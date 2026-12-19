@@ -142,6 +142,13 @@ const advisorMembers: AdvisorMember[] = [
     title: "高端财税事业部 高级顾问",
     credential: "注册税务师 / 中级会计师",
     focus: "财务体系建设、税务合规计划、企业风险管控、审计风险诊断"
+  },
+  {
+    name: "李曼",
+    title: "高端财税事业部 高级顾问",
+    credential: "注册税务师 / 中级会计师",
+    focus: "高端财税顾问、税务合规计划、全域财税风险排查、生产/贸易出口退税、股权架构设计及财务内控体系搭建",
+    avatar: `${assetBasePath}/images/team/li-man.webp`
   }
 ];
 
