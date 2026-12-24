@@ -55,8 +55,8 @@ export default function DigitalDashboardPage() {
               {showcases.map(({ title, desc, href, Icon, no }) => {
                 const isFlagship = Number(no) >= 7;
                 const cardClass = isFlagship
-                  ? "group relative min-h-64 border-b border-r border-[#d9c7a5]/25 bg-[#0e1914] p-8 text-white transition hover:bg-[#16261e] md:nth-[2n]:border-r-0 lg:nth-[2n]:border-r lg:nth-[3n]:border-r-0 last:border-b-0"
-                  : "group min-h-64 border-b border-r border-[#27352c]/18 p-8 transition hover:bg-[#172019] hover:text-white md:nth-[2n]:border-r-0 lg:nth-[2n]:border-r lg:nth-[3n]:border-r-0 last:border-b-0";
+                  ? "group relative min-h-0 border-b border-r border-[#d9c7a5]/25 bg-[#0e1914] p-6 text-white transition hover:bg-[#16261e] sm:min-h-64 sm:p-8 md:nth-[2n]:border-r-0 lg:nth-[2n]:border-r lg:nth-[3n]:border-r-0 last:border-b-0"
+                  : "group min-h-0 border-b border-r border-[#27352c]/18 p-6 transition hover:bg-[#172019] hover:text-white sm:min-h-64 sm:p-8 md:nth-[2n]:border-r-0 lg:nth-[2n]:border-r lg:nth-[3n]:border-r-0 last:border-b-0";
                 const inner = (
                   <>
                     <div className="flex items-start justify-between">
@@ -70,9 +70,9 @@ export default function DigitalDashboardPage() {
                       </div>
                       <Icon className={`h-6 w-6 ${isFlagship ? "text-[#d9c7a5]" : "text-[#355843] group-hover:text-[#d9c7a5]"}`} />
                     </div>
-                    <h2 className="mt-14 text-2xl font-bold">{title}</h2>
-                    <p className={`mt-4 max-w-sm text-sm leading-7 ${isFlagship ? "text-white/70" : "text-[#536158] group-hover:text-white/65"}`}>{desc}</p>
-                    <span className={`mt-8 inline-flex items-center gap-2 text-sm font-semibold ${isFlagship ? "text-[#f0dfbd]" : "text-[#355843] group-hover:text-[#d9c7a5]"}`}>
+                    <h2 className="mt-8 text-xl font-bold sm:mt-14 sm:text-2xl">{title}</h2>
+                    <p className={`mt-3 max-w-sm text-sm leading-6 sm:mt-4 sm:leading-7 ${isFlagship ? "text-white/70" : "text-[#536158] group-hover:text-white/65"}`}>{desc}</p>
+                    <span className={`mt-6 inline-flex items-center gap-2 text-sm font-semibold sm:mt-8 ${isFlagship ? "text-[#f0dfbd]" : "text-[#355843] group-hover:text-[#d9c7a5]"}`}>
                       进入展示 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </span>
                   </>
