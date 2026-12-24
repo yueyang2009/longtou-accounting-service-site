@@ -1,13 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BarChart3, ChartNoAxesCombined, CircleDollarSign, Gauge, Network, ShieldAlert } from "lucide-react";
+import {
+  ArrowRight,
+  BarChart3,
+  ChartNoAxesCombined,
+  CircleDollarSign,
+  Clock,
+  FileSpreadsheet,
+  FileWarning,
+  Gauge,
+  Network,
+  ShieldAlert,
+  TrendingDown,
+} from "lucide-react";
 
 import { Footer } from "@/components/Footer";
 import { HomeHeader } from "@/components/HomeHeader";
 
 export const metadata: Metadata = {
   title: "数智化看板｜经营决策展示中心",
-  description: "汇集股权设计、风险热力图、盈亏平衡点、经营看板、经营决策驾驶舱与预算管理等数智化经营决策展示。",
+  description: "汇集股权设计、风险热力图、盈亏平衡点、经营看板、经营决策驾驶舱、预算管理、应收催收、付款欠票、毛利率归因瀑布图与公私流水经营快报等数智化经营决策展示。",
   alternates: { canonical: "/digital-dashboard" },
 };
 
@@ -18,6 +30,10 @@ const showcases = [
   { title: "经营看板示例", desc: "围绕项目、回款、成本与利润，建立管理层共同使用的经营语言。", href: "/dashboard-demo", Icon: BarChart3, no: "04" },
   { title: "经营决策驾驶舱", desc: "以三表勾稽为基础，把指标、预警、预算与行动闭环放在同一个经营决策界面。", href: "/executive-dashboard", Icon: Gauge, no: "05" },
   { title: "预算管理", desc: "把年度目标、月度预算、执行差异与现金安排纳入同一套管理节奏。", href: "/budget-management", Icon: CircleDollarSign, no: "06" },
+  { title: "应收账款与催收看板", desc: "按账龄分层拆解应收余额、逾期敞口与重点客户跟进优先级，把回款压力变成催收动作。", href: "/receivable-aging", Icon: Clock, no: "07" },
+  { title: "应付账款与付款欠票", desc: "对齐采购付款与进项发票回笼进度，及时识别已付未票风险并跟进补票节奏。", href: "/payable-invoice-gap", Icon: FileWarning, no: "08" },
+  { title: "毛利率归因瀑布图", desc: "拆解售价、原料、人工、运费与折扣等因素对毛利率变动的拉动或拖累。", href: "/margin-waterfall", Icon: TrendingDown, no: "09" },
+  { title: "公私流水经营快报", desc: "演示公户与私户流水导入清洗后生成一页纸经营快报，支持汇报版与核对版切换。", href: "/bank-flow-demo", Icon: FileSpreadsheet, no: "10" },
 ];
 
 export default function DigitalDashboardPage() {
