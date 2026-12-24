@@ -4,10 +4,13 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, SlidersHorizontal } from "lucide-react";
 
+const SCALES = [1000, 3000, 5000, 10000] as const;
+
 export function PricingSimulatorDashboard() {
+  const [baseRevenue, setBaseRevenue] = useState<number>(3000);
   const [marginPct, setMarginPct] = useState(25);
   const [priceChange, setPriceChange] = useState(-5);
-  const baseRevenue = 1000;
+
   const baseGross = (baseRevenue * marginPct) / 100;
   const varCost = baseRevenue - baseGross;
 
@@ -16,6 +19,7 @@ export function PricingSimulatorDashboard() {
   const requiredVolPct = impossible ? null : ((marginPct / 100 / newUnitMarginRatio) - 1) * 100;
   const sameVolGross = baseRevenue * (1 + priceChange / 100) - varCost;
   const sameVolDiff = sameVolGross - baseGross;
+  const lostMonths = baseGross > 0 ? Math.abs(sameVolDiff / (baseGross / 12)) : 0;
 
   const compareRows = [-10, -5, -3, 0, 3, 5, 10].map((chg) => {
     const nm = (marginPct + chg) / 100;
@@ -41,8 +45,23 @@ export function PricingSimulatorDashboard() {
                 <span className="bg-gradient-to-r from-[#f3e3c3] via-[#d9c7a5] to-[#e05a47] bg-clip-text text-transparent">利润测算器</span>
               </h1>
               <p className="mt-4 max-w-2xl text-sm leading-6 text-white/65 md:mt-5 md:text-base md:leading-7">
-                销售一句「降 5% 就能拿下大客户」，老板到底要多卖多少量才不亏？拖动滑块，当场算出震撼答案。
+                选一下企业年营收体量，再拉动调价滑块——当场看清「降价 5% 如果销量没跟上，相当于全年白干几个月」。
               </p>
+              <div className="mt-5 flex flex-wrap items-center gap-2">
+                <span className="text-xs text-white/50">营收体量：</span>
+                {SCALES.map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => setBaseRevenue(s)}
+                    className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
+                      baseRevenue === s ? "border-[#d9c7a5] bg-[#d9c7a5] text-[#0b120f]" : "border-white/15 bg-white/[0.04] text-white/70"
+                    }`}
+                  >
+                    {s >= 10000 ? `${s / 10000} 亿` : `${s.toLocaleString()} 万`}
+                  </button>
+                ))}
+              </div>
             </div>
             <div className={`rounded-2xl border p-5 sm:p-7 ${priceChange < 0 ? "border-[#e05a47]/45 bg-[#1b0f0d]/80" : "border-[#4fb888]/40 bg-[#0c1a14]/80"}`}>
               <p className="text-xs font-semibold tracking-[.14em] text-[#d9c7a5]">保住原毛利所需销量变动</p>
@@ -51,10 +70,12 @@ export function PricingSimulatorDashboard() {
                   {impossible ? "无法保本" : `${(requiredVolPct ?? 0) >= 0 ? "+" : ""}${(requiredVolPct ?? 0).toFixed(1)}%`}
                 </span>
               </div>
-              <p className="mt-2 text-xs text-white/60">
+              <p className="mt-2 text-xs leading-5 text-white/65">
                 {impossible
                   ? "降价幅度已吞光全部毛利，卖得越多亏得越多。"
-                  : `若销量不变，毛利额将直接${sameVolDiff >= 0 ? "增加" : "蒸发"} ${Math.abs(sameVolDiff).toFixed(1)} 万（基准营收 1,000 万）。`}
+                  : priceChange === 0
+                    ? `当前维持原价，年毛利额 ${baseGross.toFixed(1)} 万元。`
+                    : `若销量不变，年毛利将${sameVolDiff >= 0 ? "增加" : "蒸发"} ${Math.abs(sameVolDiff).toFixed(1)} 万（≈ ${lostMonths.toFixed(1)} 个月的毛利）。`}
               </p>
             </div>
           </div>

@@ -4,27 +4,58 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Package } from "lucide-react";
 
-const BUCKETS = [
-  { label: "0–30 天", val: 142.0, color: "#3d9970", note: "健康周转" },
-  { label: "31–60 天", val: 86.5, color: "#6ab38e", note: "正常备货" },
-  { label: "61–90 天", val: 54.0, color: "#d9c7a5", note: "关注促销" },
-  { label: "91–180 天", val: 62.4, color: "#d97a32", note: "积压预警" },
-  { label: "180 天+", val: 48.2, color: "#d65242", note: "呆滞止损" },
-];
+type PackKey = "mfg" | "trade";
 
-const SKUS = [
-  { name: "定制件 A-204（示例）", days: 215, value: 28.4, advice: "捆绑老客户返利消化，或折价 20% 回收现金" },
-  { name: "标准阀体 B-11（示例）", days: 148, value: 34.0, advice: "暂停下月采购计划，优先消化在库批次" },
-  { name: "包装耗材 C-09（示例）", days: 112, value: 18.6, advice: "排查是否换版遗留，协调包材商退换" },
-  { name: "通用主材 M-01（示例）", days: 24, value: 64.5, advice: "主力畅销料，维持 30 天安全库存" },
-];
+const PACKS: Record<
+  PackKey,
+  {
+    name: string;
+    buckets: { label: string; val: number; color: string; note: string }[];
+    skus: { name: string; days: number; value: number; advice: string }[];
+  }
+> = {
+  mfg: {
+    name: "精密制造样本",
+    buckets: [
+      { label: "0–30 天", val: 142.0, color: "#3d9970", note: "健康周转" },
+      { label: "31–60 天", val: 86.5, color: "#6ab38e", note: "正常备货" },
+      { label: "61–90 天", val: 54.0, color: "#d9c7a5", note: "关注促销" },
+      { label: "91–180 天", val: 62.4, color: "#d97a32", note: "积压预警" },
+      { label: "180 天+", val: 48.2, color: "#d65242", note: "呆滞止损" },
+    ],
+    skus: [
+      { name: "定制件 A-204（示例）", days: 215, value: 28.4, advice: "捆绑老客户返利消化，或折价 20% 回收现金" },
+      { name: "标准阀体 B-11（示例）", days: 148, value: 34.0, advice: "暂停下月采购计划，优先消化在库批次" },
+      { name: "包装耗材 C-09（示例）", days: 112, value: 18.6, advice: "排查是否换版遗留，协调包材商退换" },
+      { name: "通用主材 M-01（示例）", days: 24, value: 64.5, advice: "主力畅销料，维持 30 天安全库存" },
+    ],
+  },
+  trade: {
+    name: "商贸流通样本",
+    buckets: [
+      { label: "0–30 天", val: 98.0, color: "#3d9970", note: "动销主力" },
+      { label: "31–60 天", val: 52.0, color: "#6ab38e", note: "渠道铺货" },
+      { label: "61–90 天", val: 41.5, color: "#d9c7a5", note: "临期预警" },
+      { label: "91–180 天", val: 38.0, color: "#d97a32", note: "清仓折扣" },
+      { label: "180 天+", val: 26.5, color: "#d65242", note: "滞销处理" },
+    ],
+    skus: [
+      { name: "礼盒装 SKU-08（示例）", days: 196, value: 26.5, advice: "节前满赠引流捆绑消化，减少报废损耗" },
+      { name: "区域专供款 K-03（示例）", days: 132, value: 21.0, advice: "跨区调拨至高动销门店，停止返利压货" },
+      { name: "常规通货 T-15（示例）", days: 46, value: 38.0, advice: "毛利稳定，关注采购阶梯价窗口" },
+      { name: "爆品单品 H-01（示例）", days: 14, value: 52.0, advice: "高周转核心品，重点防断货" },
+    ],
+  },
+};
 
 export function InventoryAgingDashboard() {
+  const [packKey, setPackKey] = useState<PackKey>("mfg");
   const [discount, setDiscount] = useState(15);
-  const total = BUCKETS.reduce((s, b) => s + b.val, 0);
-  const slow = BUCKETS[3].val + BUCKETS[4].val;
+  const pack = PACKS[packKey];
+  const total = pack.buckets.reduce((s, b) => s + b.val, 0);
+  const slow = pack.buckets[3].val + pack.buckets[4].val;
   const recoverCash = slow * (1 - discount / 100);
-  const maxB = Math.max(...BUCKETS.map((b) => b.val));
+  const maxB = Math.max(...pack.buckets.map((b) => b.val));
 
   return (
     <main className="overflow-x-hidden bg-[#070d0a] text-white">
@@ -37,7 +68,7 @@ export function InventoryAgingDashboard() {
           <div className="mt-6 grid items-end gap-7 md:mt-8 md:gap-10 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#d9c7a5]/40 bg-[#d9c7a5]/12 px-3 py-1 text-[11px] font-semibold tracking-[.14em] text-[#f0dfbd]">
-                <Package className="h-3 w-3" /> 12 · 资产盘活利器 · 脱敏演示
+                <Package className="h-3 w-3" /> 12 · 资产盘活利器 · 双行业样本
               </div>
               <h1 className="mt-4 text-[32px] font-bold leading-[1.12] tracking-tight sm:text-4xl md:mt-5 md:text-6xl">
                 库存积压与
@@ -46,6 +77,18 @@ export function InventoryAgingDashboard() {
               <p className="mt-4 max-w-2xl text-sm leading-6 text-white/65 md:mt-5 md:text-base md:leading-7">
                 仓库里压着的不是货，是冻死的现金。按库龄切片锁定 90 天以上呆滞品，现场测算折价清理能盘活多少活钱。
               </p>
+              <div className="mt-5 flex gap-2">
+                {(["mfg", "trade"] as const).map((k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    onClick={() => setPackKey(k)}
+                    className={`rounded-full border px-4 py-1.5 text-xs font-semibold ${packKey === k ? "border-[#d9c7a5] bg-[#d9c7a5] text-[#0b120f]" : "border-white/15 bg-white/[0.04] text-white/75"}`}
+                  >
+                    {PACKS[k].name}
+                  </button>
+                ))}
+              </div>
             </div>
             <div className="rounded-2xl border border-[#e05a47]/40 bg-[#18100f]/80 p-5 sm:p-7">
               <p className="text-xs font-semibold tracking-[.14em] text-[#ff9b8d]">90 天以上呆滞占资</p>
@@ -73,7 +116,7 @@ export function InventoryAgingDashboard() {
         <div className="mt-6 rounded-2xl border border-white/10 bg-[#0d1612] p-5 md:mt-8 md:p-8">
           <h2 className="text-base font-bold text-white sm:text-lg">库龄结构分布（总库存 {total.toFixed(1)} 万元）</h2>
           <div className="mt-5 space-y-4">
-            {BUCKETS.map((b) => (
+            {pack.buckets.map((b) => (
               <div key={b.label} className="space-y-1.5 sm:grid sm:grid-cols-[92px_1fr_130px] sm:items-center sm:gap-4 sm:space-y-0">
                 <div className="flex justify-between text-xs sm:block">
                   <span className="font-semibold text-white/85">{b.label}</span>
@@ -89,7 +132,7 @@ export function InventoryAgingDashboard() {
         </div>
 
         <div className="mt-6 grid gap-3 sm:grid-cols-2 md:mt-8">
-          {SKUS.map((s) => (
+          {pack.skus.map((s) => (
             <div key={s.name} className={`rounded-xl border p-4 sm:p-5 ${s.days >= 90 ? "border-[#e05a47]/35 bg-[#160f0e]/60" : "border-white/10 bg-[#0d1612]"}`}>
               <div className="flex items-start justify-between gap-2">
                 <div className="font-semibold text-white">{s.name}</div>

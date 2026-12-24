@@ -20,9 +20,15 @@ const BASE_WEEKS = [
   { wk: "W13", arIn: 44, outPay: 28, payroll: 0, tax: 0 },
 ];
 
+const SCRIPTS = [
+  { label: "稳健经营", init: 110, delay: 0, extra: 0 },
+  { label: "大客户拖款压力", init: 80, delay: 2, extra: 0 },
+  { label: "旺季集中备货", init: 75, delay: 1, extra: 8 },
+];
+
 export function RollingCashForecastDashboard() {
-  const [initCash, setInitCash] = useState(85);
-  const [delayWeeks, setDelayWeeks] = useState(1);
+  const [initCash, setInitCash] = useState(80);
+  const [delayWeeks, setDelayWeeks] = useState(2);
   const [extraCost, setExtraCost] = useState(0);
 
   const safetyLine = 40;
@@ -33,6 +39,10 @@ export function RollingCashForecastDashboard() {
     bal = Math.round((bal + shiftedIn - totalOut) * 10) / 10;
     return { ...w, inAmt: Math.round(shiftedIn * 10) / 10, outAmt: totalOut, bal };
   });
+
+  const plannedTotalIn = BASE_WEEKS.reduce((s, w) => s + w.arIn, 0);
+  const actualTotalIn = rows.reduce((s, r) => s + r.inAmt, 0);
+  const deferredIn = Math.max(0, Math.round((plannedTotalIn - actualTotalIn) * 10) / 10);
 
   const minPoint = rows.reduce((m, r) => (r.bal < m.bal ? r : m), rows[0]);
   const breakWeek = rows.find((r) => r.bal < 0);
@@ -58,15 +68,31 @@ export function RollingCashForecastDashboard() {
           <div className="mt-6 grid items-end gap-7 md:mt-8 md:gap-10 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#4fb888]/40 bg-[#4fb888]/12 px-3 py-1 text-[11px] font-semibold tracking-[.14em] text-[#7be0b1]">
-                <Activity className="h-3 w-3" /> 11 · 现金流防断链 · 脱敏演示
+                <Activity className="h-3 w-3" /> 11 · 现金流防断链 · 3套模拟剧本
               </div>
               <h1 className="mt-4 text-[32px] font-bold leading-[1.12] tracking-tight sm:text-4xl md:mt-5 md:text-6xl">
                 13周资金
                 <span className="bg-gradient-to-r from-[#f3e3c3] via-[#d9c7a5] to-[#6ee0ab] bg-clip-text text-transparent">滚动预测</span>
               </h1>
               <p className="mt-4 max-w-2xl text-sm leading-6 text-white/65 md:mt-5 md:text-base md:leading-7">
-                老板最焦虑的问题不是全年赚多少，而是「下个月工资够不够发」。拖动回款延迟周数，提前 90 天看见现金断点。
+                切换不同经营剧本或拖动回款延迟周数，提前 90 天看见现金断点——账没亏，但现金流断了同样致命。
               </p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {SCRIPTS.map((sc) => (
+                  <button
+                    key={sc.label}
+                    type="button"
+                    onClick={() => { setInitCash(sc.init); setDelayWeeks(sc.delay); setExtraCost(sc.extra); }}
+                    className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
+                      initCash === sc.init && delayWeeks === sc.delay && extraCost === sc.extra
+                        ? "border-[#d9c7a5] bg-[#d9c7a5] text-[#0b120f]"
+                        : "border-white/15 bg-white/[0.04] text-white/75"
+                    }`}
+                  >
+                    {sc.label}
+                  </button>
+                ))}
+              </div>
             </div>
             <div className={`relative rounded-2xl border p-5 backdrop-blur-md shadow-[0_24px_80px_rgba(0,0,0,.55)] sm:p-7 ${breakWeek ? "border-[#e05a47]/50 bg-[#1b0f0d]/80" : "border-[#4fb888]/35 bg-white/[0.04]"}`}>
               <div className="flex items-center justify-between">
@@ -83,7 +109,7 @@ export function RollingCashForecastDashboard() {
               </div>
               <p className="mt-2 text-xs text-white/55">
                 {breakWeek
-                  ? `第 ${breakWeek.wk} 周缺口 ${Math.abs(breakWeek.bal).toFixed(1)} 万，建议提前安排催收或授信周转。`
+                  ? `第 ${breakWeek.wk} 周缺口 ${Math.abs(breakWeek.bal).toFixed(1)} 万 · 滚入下期未到账回款 ${deferredIn.toFixed(1)} 万。`
                   : `低于安全线（${safetyLine}万）的周数：${warnWeeks} 周，期末余额 ${endBal.toFixed(1)} 万。`}
               </p>
             </div>
@@ -103,15 +129,7 @@ export function RollingCashForecastDashboard() {
                 <span className="text-white/60">{c.label}</span>
                 <span className="font-bold tabular-nums text-[#f3e3c3]">{c.val}</span>
               </div>
-              <input
-                type="range"
-                min={c.min}
-                max={c.max}
-                step={c.step}
-                value={c.v}
-                onChange={(e) => c.set(Number(e.target.value))}
-                className="mt-3 w-full accent-[#d9c7a5]"
-              />
+              <input type="range" min={c.min} max={c.max} step={c.step} value={c.v} onChange={(e) => c.set(Number(e.target.value))} className="mt-3 w-full accent-[#d9c7a5]" />
             </div>
           ))}
         </div>
@@ -120,8 +138,8 @@ export function RollingCashForecastDashboard() {
           {[
             { k: "最低现金谷值", v: `${minPoint.bal.toFixed(1)} 万`, sub: `出现在 ${minPoint.wk}`, warn: minPoint.bal < safetyLine },
             { k: "期末可用余额", v: `${endBal.toFixed(1)} 万`, sub: "13 周后预计", warn: endBal < safetyLine },
+            { k: "滚入下期回款", v: `${deferredIn.toFixed(1)} 万`, sub: "未丢账 · 仅延迟", warn: deferredIn > 40 },
             { k: "警戒周数", v: `${warnWeeks} 周`, sub: `低于安全线 ${safetyLine} 万`, warn: warnWeeks > 0 },
-            { k: "安全垫缓冲", v: `${(minPoint.bal - safetyLine).toFixed(1)} 万`, sub: "距安全红线", warn: minPoint.bal < safetyLine },
           ].map((it) => (
             <div key={it.k} className="rounded-xl border border-white/10 bg-[#0d1612] p-4 sm:p-5">
               <p className="text-[11px] text-white/50 sm:text-xs">{it.k}</p>
@@ -131,11 +149,9 @@ export function RollingCashForecastDashboard() {
           ))}
         </div>
 
-        {/* 桌面 SVG 曲线 + 手机纵向周度余额条 */}
         <div className="mt-6 rounded-2xl border border-white/10 bg-[#0d1612] p-5 md:mt-8 md:p-8">
           <h2 className="text-base font-bold text-white sm:text-lg">未来 13 周现金余额曲线（万元）</h2>
           <p className="mt-1 text-xs text-white/45">红虚线 = 0 现金断点；金虚线 = 安全底线（{safetyLine} 万）</p>
-
           <div className="mt-5 hidden md:block">
             <svg viewBox={`0 0 ${W} ${H}`} className="w-full">
               <line x1={pL} x2={W - pR} y1={yOf(0)} y2={yOf(0)} stroke="#e05a47" strokeDasharray="5 4" strokeWidth="1.5" />
@@ -152,7 +168,6 @@ export function RollingCashForecastDashboard() {
               ))}
             </svg>
           </div>
-
           <div className="mt-4 space-y-2.5 md:hidden">
             {rows.map((r) => {
               const pct = Math.max(4, Math.min(100, ((r.bal - minV) / range) * 100));
