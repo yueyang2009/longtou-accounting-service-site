@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Crosshair, TrendingDown } from "lucide-react";
 
 type SceneKey = "manufacturing" | "trading";
 
@@ -10,6 +10,8 @@ const SCENES: Record<
   SceneKey,
   {
     name: string;
+    killer: string;
+    killerImpact: string;
     revLast: number;
     revCurr: number;
     steps: { label: string; delta: number; kind: "start" | "pos" | "neg" | "end"; note: string }[];
@@ -17,7 +19,9 @@ const SCENES: Record<
   }
 > = {
   manufacturing: {
-    name: "制造业示例",
+    name: "制造业 · 增收不增利",
+    killer: "主材原料涨价未传导",
+    killerImpact: "单一项拖累毛利 −2.8 pt（≈ −313.6 万）",
     revLast: 10000,
     revCurr: 11200,
     steps: [
@@ -29,13 +33,15 @@ const SCENES: Record<
       { label: "本期毛利率", delta: 19.0, kind: "end", note: "本期毛利 2,128 万（增收未增利）" },
     ],
     actions: [
-      "原料波动超 5% 触发报价联动，新签长单增加价格调整条款；",
-      "单独复盘新产线良率损耗，定位废品集中工序并设月度考核；",
-      "优先保障高毛利定制件产能，压缩低毛利走量订单比例。",
+      "原料波动超 5% 自动触发报价联动，新签长单锁死价格调整条款；",
+      "单独复盘新产线良率损耗，定位废品集中工序并设月度奖惩；",
+      "优先保障高毛利定制件产能，果断压缩低毛利走量订单比例。",
     ],
   },
   trading: {
-    name: "商贸业示例",
+    name: "商贸业 · 渠道侵蚀",
+    killer: "低毛利分销占比拉高",
+    killerImpact: "渠道稀释 −1.1 pt，叠运保与折价共 −2.6 pt",
     revLast: 5200,
     revCurr: 5850,
     steps: [
@@ -47,9 +53,9 @@ const SCENES: Record<
       { label: "本期毛利率", delta: 14.2, kind: "end", note: "本期毛利 830.7 万" },
     ],
     actions: [
-      "按渠道单独核算扣除运保与退货后的「净毛利」，避免误判爆品；",
-      "滞销 SKU 设 60 天库龄预警，提前促销而非季末甩货；",
-      "把供应商返利条款嵌入月度采购决策，避免年底盲目压货。",
+      "按渠道单独核算扣除运保与退货后的「净毛利」，避免误判假爆品；",
+      "滞销 SKU 设 60 天库龄预警，提前促销而非季末流血甩货；",
+      "把供应商返利条款嵌入月度采购决策，杜绝年底盲目压货。",
     ],
   },
 };
@@ -63,140 +69,266 @@ export function MarginWaterfallDashboard() {
   const gpLast = (scene.revLast * startRate) / 100;
   const gpCurr = (scene.revCurr * endRate) / 100;
   const gpDiff = gpCurr - gpLast;
+  const revGrowth = (((scene.revCurr - scene.revLast) / scene.revLast) * 100).toFixed(1);
 
-  // 计算瀑布图每根柱的区间 [low, high]
   let running = startRate;
   const bars = scene.steps.map((s) => {
-    if (s.kind === "start") return { ...s, low: 0, high: s.delta };
-    if (s.kind === "end") return { ...s, low: 0, high: s.delta };
+    if (s.kind === "start" || s.kind === "end") return { ...s, low: 0, high: s.delta };
     const low = Math.min(running, running + s.delta);
     const high = Math.max(running, running + s.delta);
     running += s.delta;
     return { ...s, low, high };
   });
 
-  const maxY = Math.ceil(Math.max(...bars.map((b) => b.high)) / 5) * 5 + 2;
-  const chartH = 260;
-  const chartW = 760;
-  const padL = 44;
-  const padB = 42;
-  const padT = 24;
+  const maxY = Math.ceil(Math.max(...bars.map((b) => b.high)) / 5) * 5 + 3;
+  const chartH = 310;
+  const chartW = 820;
+  const padL = 48;
+  const padB = 48;
+  const padT = 36;
   const plotH = chartH - padB - padT;
   const colW = (chartW - padL - 20) / bars.length;
   const yOf = (v: number) => padT + plotH - (v / maxY) * plotH;
 
   return (
-    <main>
+    <main className="bg-[#070d0a] text-white">
       <section
         data-header-theme="dark"
-        className="border-b border-white/10 bg-[radial-gradient(circle_at_78%_20%,rgba(217,199,165,.18),transparent_30%),linear-gradient(135deg,#0b120f,#132219_58%,#0c1712)]"
+        className="relative overflow-hidden border-b border-white/10 bg-[radial-gradient(circle_at_80%_18%,rgba(217,199,165,.22),transparent_32%),radial-gradient(circle_at_15%_85%,rgba(224,90,71,.16),transparent_35%),linear-gradient(135deg,#070d0a,#101d16_58%,#09120e)]"
       >
-        <div className="mx-auto max-w-7xl px-6 py-16 md:py-24">
-          <Link href="/digital-dashboard" className="inline-flex items-center gap-2 text-xs tracking-[.14em] text-[#d9c7a5]/85 hover:text-[#d9c7a5]">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.07]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(217,199,165,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(217,199,165,.5) 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+          }}
+        />
+        <div className="relative mx-auto max-w-7xl px-6 pb-16 pt-12 md:pb-20 md:pt-16">
+          <Link
+            href="/digital-dashboard"
+            className="inline-flex items-center gap-2 text-xs font-medium tracking-[.16em] text-[#d9c7a5]/80 transition hover:text-[#f2e2c2]"
+          >
             <ArrowLeft className="h-3.5 w-3.5" /> 返回数智化看板
           </Link>
-          <p className="mt-6 text-xs font-semibold tracking-[.2em] text-[#d9c7a5]">09 · 可交付模板 · 演示数据</p>
-          <h1 className="mt-3 text-3xl font-bold leading-tight md:text-5xl">毛利率归因瀑布图</h1>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-white/68 md:text-base">
-            专答老板最关心的问题：「营收涨了，利润怎么没跟着涨？」用连环替代把价格、成本、产品结构与损耗拆开，一眼定位掉利真凶。
-          </p>
+
+          <div className="mt-8 grid items-end gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#d9c7a5]/40 bg-[#d9c7a5]/12 px-3.5 py-1 text-[11px] font-semibold tracking-[.18em] text-[#f0dfbd]">
+                <Crosshair className="h-3 w-3" />
+                09 · 利润归因手术刀 · 脱敏演示数据
+              </div>
+              <h1 className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight md:text-6xl">
+                毛利率归因
+                <span className="bg-gradient-to-r from-[#f3e3c3] via-[#d9c7a5] to-[#e05a47] bg-clip-text text-transparent">
+                  瀑布桥
+                </span>
+              </h1>
+              <p className="mt-5 max-w-2xl text-sm leading-7 text-white/65 md:text-base">
+                专治老板最憋屈的灵魂拷问：「营收涨了 +{revGrowth}%，为什么钱没多赚？」用连环替代把价格、原料、结构、损耗逐刀切开，当场指认掉利真凶。
+              </p>
+
+              <div className="mt-7 flex flex-wrap gap-2">
+                {(["manufacturing", "trading"] as const).map((k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    onClick={() => setSceneKey(k)}
+                    className={`rounded-full border px-5 py-2 text-xs font-semibold transition active:scale-[0.98] ${
+                      sceneKey === k
+                        ? "border-[#d9c7a5] bg-[#d9c7a5] text-[#0b120f] shadow-[0_0_24px_rgba(217,199,165,.3)]"
+                        : "border-white/15 bg-white/[0.04] text-white/70 hover:border-white/35 hover:text-white"
+                    }`}
+                  >
+                    {SCENES[k].name}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* 掉利真凶锁定卡 */}
+            <div className="relative rounded-2xl border border-[#e05a47]/40 bg-white/[0.04] p-7 backdrop-blur-md shadow-[0_24px_80px_rgba(0,0,0,.55),inset_0_1px_0_rgba(255,255,255,.1)]">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold tracking-[.16em] text-[#ff9b8d]">锁定头号掉利真凶</span>
+                <TrendingDown className="h-4 w-4 text-[#ff7a66]" />
+              </div>
+              <div className="mt-3 text-2xl font-bold text-white md:text-3xl">{scene.killer}</div>
+              <p className="mt-2 text-xs text-[#ff9b8d]">{scene.killerImpact}</p>
+              <div className="mt-6 grid grid-cols-2 gap-3 border-t border-white/10 pt-5">
+                <div>
+                  <div className="text-[11px] text-white/45">毛利率变动</div>
+                  <div className="mt-1 text-2xl font-bold tabular-nums text-[#ff7a66]">
+                    {diffPt >= 0 ? "+" : ""}
+                    {diffPt.toFixed(1)} pt
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[11px] text-white/45">毛利额净变动</div>
+                  <div className={`mt-1 text-2xl font-bold tabular-nums ${gpDiff < 0 ? "text-[#ff7a66]" : "text-[#6ee0ab]"}`}>
+                    {gpDiff >= 0 ? "+" : ""}
+                    {gpDiff.toFixed(1)} 万
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="section-surface bg-[#f6f2e9] text-[#172019]">
-        <div className="mx-auto max-w-7xl px-6 py-12 md:py-16">
-          <div className="mb-6 flex flex-wrap gap-2">
-            {(["manufacturing", "trading"] as const).map((k) => (
-              <button
-                key={k}
-                type="button"
-                onClick={() => setSceneKey(k)}
-                className={`rounded-md border px-4 py-2 text-xs font-semibold transition ${
-                  sceneKey === k ? "border-[#172019] bg-[#172019] text-[#d9c7a5]" : "border-[#27352c]/20 bg-white text-[#536158] hover:border-[#27352c]/50"
-                }`}
-              >
-                {SCENES[k].name}
-              </button>
-            ))}
+      <section className="mx-auto max-w-7xl px-6 py-12 md:py-14">
+        {/* 暗黑发光瀑布桥 */}
+        <div className="rounded-2xl border border-white/10 bg-[#0d1612] p-6 md:p-8 shadow-[0_20px_60px_rgba(0,0,0,.45)]">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-bold text-white">毛利率变动瀑布桥（百分点 · 严格闭合）</h2>
+              <p className="mt-1 text-xs text-white/45">翡翠柱为拉升因素，朱红柱为拖累因素，鎏金柱为期初期末锚点，无未解释尾差</p>
+            </div>
+            <div className="flex items-center gap-4 text-[11px] text-white/60">
+              <span className="inline-flex items-center gap-1.5">
+                <i className="h-2.5 w-2.5 rounded-sm bg-[#d9c7a5]" /> 期初/期末
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <i className="h-2.5 w-2.5 rounded-sm bg-[#4fb888]" /> 拉升
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <i className="h-2.5 w-2.5 rounded-sm bg-[#e05a47]" /> 拖累
+              </span>
+            </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { k: "上期毛利率", v: `${startRate.toFixed(1)}%`, sub: `收入 ${scene.revLast.toLocaleString()} 万` },
-              { k: "本期毛利率", v: `${endRate.toFixed(1)}%`, sub: `收入 ${scene.revCurr.toLocaleString()} 万`, warn: diffPt < 0 },
-              { k: "毛利率变动", v: `${diffPt >= 0 ? "+" : ""}${diffPt.toFixed(1)} pt`, sub: diffPt < 0 ? "盈利能力承压" : "盈利能力提升", warn: diffPt < 0 },
-              { k: "毛利额变化（万元）", v: `${gpDiff >= 0 ? "+" : ""}${gpDiff.toFixed(1)}`, sub: `${gpLast.toFixed(1)} → ${gpCurr.toFixed(1)} 万`, warn: gpDiff < 0 },
-            ].map((item) => (
-              <div key={item.k} className="rounded-lg border border-[#27352c]/15 bg-white p-6">
-                <p className="text-xs font-medium text-[#536158]">{item.k}</p>
-                <p className={`mt-3 text-3xl font-bold tabular-nums ${item.warn ? "text-[#9a3426]" : "text-[#172019]"}`}>{item.v}</p>
-                <p className="mt-2 text-xs text-[#6f7b73]">{item.sub}</p>
-              </div>
-            ))}
-          </div>
+          <div className="mt-6 overflow-x-auto">
+            <svg viewBox={`0 0 ${chartW} ${chartH}`} className="w-full min-w-[660px]">
+              <defs>
+                <linearGradient id="wfGold" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#f3e3c3" />
+                  <stop offset="100%" stopColor="#a88b58" />
+                </linearGradient>
+                <linearGradient id="wfGreen" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#6ee0ab" />
+                  <stop offset="100%" stopColor="#2c7555" />
+                </linearGradient>
+                <linearGradient id="wfRed" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#ff8a75" />
+                  <stop offset="100%" stopColor="#b53325" />
+                </linearGradient>
+              </defs>
 
-          <div className="mt-8 rounded-lg border border-[#27352c]/15 bg-white p-6 md:p-8">
-            <h2 className="text-lg font-bold">毛利率变动瀑布桥（百分点）</h2>
-            <p className="mt-1 text-xs text-[#6f7b73]">绿色为拉升因素，红色为拉低因素；所有差异项与总变动严格勾稽（无未解释尾差）</p>
-            <div className="mt-6 overflow-x-auto">
-              <svg viewBox={`0 0 ${chartW} ${chartH}`} className="w-full min-w-[620px]">
-                {[0, 5, 10, 15, 20, 25].filter((v) => v <= maxY).map((v) => (
+              {[0, 5, 10, 15, 20, 25]
+                .filter((v) => v <= maxY)
+                .map((v) => (
                   <g key={v}>
-                    <line x1={padL} x2={chartW - 12} y1={yOf(v)} y2={yOf(v)} stroke="#e7e1d4" strokeDasharray="3 3" />
-                    <text x={padL - 8} y={yOf(v) + 4} textAnchor="end" fontSize="11" fill="#6f7b73">
+                    <line x1={padL} x2={chartW - 12} y1={yOf(v)} y2={yOf(v)} stroke="rgba(255,255,255,0.08)" strokeDasharray="3 4" />
+                    <text x={padL - 10} y={yOf(v) + 4} textAnchor="end" fontSize="11" fill="rgba(255,255,255,0.45)">
                       {v}%
                     </text>
                   </g>
                 ))}
-                {bars.map((b, idx) => {
-                  const x = padL + idx * colW + colW * 0.16;
-                  const w = colW * 0.68;
-                  const yTop = yOf(b.high);
-                  const h = Math.max(4, yOf(b.low) - yTop);
-                  const fill = b.kind === "start" || b.kind === "end" ? "#172019" : b.kind === "pos" ? "#355843" : "#9a3426";
-                  const txt = b.kind === "start" || b.kind === "end" ? `${b.delta.toFixed(1)}%` : `${b.delta > 0 ? "+" : ""}${b.delta.toFixed(1)}`;
-                  return (
-                    <g key={b.label}>
-                      <rect x={x} y={yTop} width={w} height={h} rx="4" fill={fill} />
-                      <text x={x + w / 2} y={yTop - 7} textAnchor="middle" fontSize="11" fontWeight="700" fill={fill}>
-                        {txt}
-                      </text>
-                      <text x={x + w / 2} y={chartH - 16} textAnchor="middle" fontSize="12" fill="#27352c">
-                        {b.label}
-                      </text>
-                    </g>
-                  );
-                })}
-              </svg>
-            </div>
+
+              {/* 柱间连接虚线 */}
+              {bars.map((b, idx) => {
+                if (idx >= bars.length - 1) return null;
+                const x1 = padL + idx * colW + colW * 0.84;
+                const x2 = padL + (idx + 1) * colW + colW * 0.16;
+                const level = b.kind === "start" ? b.delta : b.kind === "pos" ? b.high : b.low;
+                return (
+                  <line
+                    key={`conn-${b.label}`}
+                    x1={x1}
+                    x2={x2}
+                    y1={yOf(level)}
+                    y2={yOf(level)}
+                    stroke="rgba(217,199,165,0.35)"
+                    strokeDasharray="3 3"
+                  />
+                );
+              })}
+
+              {bars.map((b, idx) => {
+                const x = padL + idx * colW + colW * 0.16;
+                const w = colW * 0.68;
+                const yTop = yOf(b.high);
+                const h = Math.max(6, yOf(b.low) - yTop);
+                const fill =
+                  b.kind === "start" || b.kind === "end"
+                    ? "url(#wfGold)"
+                    : b.kind === "pos"
+                      ? "url(#wfGreen)"
+                      : "url(#wfRed)";
+                const labelColor =
+                  b.kind === "start" || b.kind === "end" ? "#f3e3c3" : b.kind === "pos" ? "#6ee0ab" : "#ff8a75";
+                const txt =
+                  b.kind === "start" || b.kind === "end" ? `${b.delta.toFixed(1)}%` : `${b.delta > 0 ? "+" : ""}${b.delta.toFixed(1)}`;
+                return (
+                  <g key={b.label}>
+                    <rect x={x} y={yTop} width={w} height={h} rx="6" fill={fill} />
+                    <text x={x + w / 2} y={yTop - 10} textAnchor="middle" fontSize="13" fontWeight="700" fill={labelColor}>
+                      {txt}
+                    </text>
+                    <text x={x + w / 2} y={chartH - 18} textAnchor="middle" fontSize="12" fill="rgba(255,255,255,0.78)">
+                      {b.label}
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
+        </div>
+
+        {/* 归因拆解 + 止血处方 */}
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div className="rounded-2xl border border-white/10 bg-[#0d1612] p-6 md:p-8">
+            <h3 className="text-base font-bold text-white">逐项差异核验账</h3>
+            <ul className="mt-5 space-y-3 text-sm">
+              {scene.steps.map((s) => (
+                <li key={s.label} className="flex items-center justify-between gap-4 border-b border-white/[0.06] pb-3 last:border-b-0">
+                  <span className="font-semibold text-white/90">{s.label}</span>
+                  <div className="text-right">
+                    <div
+                      className={`text-xs font-bold tabular-nums ${
+                        s.kind === "neg" ? "text-[#ff8a75]" : s.kind === "pos" ? "text-[#6ee0ab]" : "text-[#d9c7a5]"
+                      }`}
+                    >
+                      {s.kind === "start" || s.kind === "end" ? `${s.delta.toFixed(1)}%` : `${s.delta > 0 ? "+" : ""}${s.delta.toFixed(1)} pt`}
+                    </div>
+                    <div className="mt-0.5 text-xs text-white/45">{s.note}</div>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            <div className="rounded-lg border border-[#27352c]/15 bg-white p-6">
-              <h3 className="text-base font-bold">逐项差异说明</h3>
-              <ul className="mt-4 space-y-2.5 text-sm">
-                {scene.steps.map((s) => (
-                  <li key={s.label} className="flex justify-between gap-4 border-b border-[#27352c]/8 pb-2 last:border-b-0">
-                    <span className="font-medium text-[#172019]">{s.label}</span>
-                    <span className="text-right text-xs text-[#536158]">{s.note}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="rounded-lg border border-[#27352c]/15 bg-white p-6">
-              <h3 className="text-base font-bold">建议管理动作</h3>
-              <ul className="mt-4 space-y-3 text-sm leading-6 text-[#344239]">
-                {scene.actions.map((a, i) => (
-                  <li key={i} className="flex gap-2.5">
-                    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#172019] text-xs font-semibold text-[#d9c7a5]">
-                      {i + 1}
-                    </span>
-                    <span>{a}</span>
-                  </li>
-                ))}
-              </ul>
+          <div className="rounded-2xl border border-[#d9c7a5]/25 bg-[#0f1913] p-6 md:p-8">
+            <h3 className="text-base font-bold text-[#f3e3c3]">可直接落地的止血动作</h3>
+            <ul className="mt-5 space-y-4 text-sm leading-7 text-white/80">
+              {scene.actions.map((a, i) => (
+                <li key={i} className="flex gap-3.5">
+                  <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#d9c7a5]/45 bg-[#d9c7a5]/15 text-xs font-bold text-[#f3e3c3]">
+                    {i + 1}
+                  </span>
+                  <span>{a}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-xs text-white/55">
+              对比基准：收入 {scene.revLast.toLocaleString()} → {scene.revCurr.toLocaleString()} 万（{gpLast.toFixed(1)} → {gpCurr.toFixed(1)} 万毛利）
             </div>
           </div>
+        </div>
+
+        {/* 鎏金黑卡级 CTA */}
+        <div className="relative mt-10 overflow-hidden rounded-2xl border border-[#d9c7a5]/45 bg-[linear-gradient(120deg,#151f19_0%,#0c1410_60%,#1c1912_100%)] p-8 shadow-[0_24px_70px_rgba(0,0,0,.5)] md:flex md:items-center md:justify-between md:p-10">
+          <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#d9c7a5]/15 blur-3xl" />
+          <div className="relative">
+            <p className="text-xs font-semibold tracking-[.2em] text-[#d9c7a5]">把毛利表变成老板的决策武器</p>
+            <p className="mt-2.5 text-2xl font-bold text-white">用你家近两期真实数据，现场拆出一张掉利瀑布图</p>
+            <p className="mt-2 text-sm text-white/60">按产品线 / 客户群 / 渠道三维度下钻，直达经营问题源头。</p>
+          </div>
+          <Link
+            href="/contact"
+            className="relative mt-6 inline-flex shrink-0 items-center gap-2 rounded-lg bg-gradient-to-r from-[#f0dfbd] to-[#c9ab78] px-6 py-3.5 text-sm font-bold text-[#0b120f] shadow-[0_0_32px_rgba(217,199,165,.28)] transition hover:brightness-110 active:scale-[0.98] md:mt-0"
+          >
+            预约毛利归因诊断 <ArrowUpRight className="h-4 w-4" />
+          </Link>
         </div>
       </section>
     </main>
