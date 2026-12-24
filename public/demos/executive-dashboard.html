@@ -140,6 +140,93 @@ html,body{overscroll-behavior-y:none}
 .sidebar,.table-wrap,.metric-list,.metric-categories{overscroll-behavior:contain}
 .card,.kpi-card{transition:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== 手机端重构（仅 <=860px 生效，零影响桌面端） ===== */
+@media(max-width:860px){
+  .app{grid-template-columns:1fr!important;padding:0!important;gap:0!important}
+  .sidebar{
+    position:sticky!important;
+    top:0!important;
+    z-index:40!important;
+    height:auto!important;
+    padding:10px 12px 10px!important;
+    border-radius:0!important;
+    box-shadow:0 8px 24px rgba(4,16,32,.32)!important;
+    border-bottom:1px solid rgba(255,255,255,.12)!important;
+  }
+  .brand{
+    margin-bottom:10px!important;
+    padding-bottom:0!important;
+    border-bottom:none!important;
+    gap:9px!important;
+    align-items:center!important;
+  }
+  .brand-icon{
+    width:32px!important;
+    height:32px!important;
+    font-size:12px!important;
+    border-radius:8px!important;
+    flex-shrink:0!important;
+  }
+  .brand h1{font-size:15px!important;line-height:1.2!important;margin:0!important}
+  .brand p{display:none!important}
+  .nav{
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:nowrap!important;
+    overflow-x:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+    scrollbar-width:none!important;
+    gap:6px!important;
+    padding:2px 0 2px!important;
+    margin:0 -2px!important;
+  }
+  .nav::-webkit-scrollbar{display:none!important}
+  .nav button{
+    flex:0 0 auto!important;
+    width:auto!important;
+    white-space:nowrap!important;
+    padding:7px 12px!important;
+    font-size:12px!important;
+    border-radius:999px!important;
+    margin:0!important;
+    display:inline-flex!important;
+    align-items:center!important;
+    gap:5px!important;
+    background:rgba(255,255,255,.07)!important;
+    border:1px solid rgba(255,255,255,.1)!important;
+  }
+  .nav button.active{
+    background:linear-gradient(90deg,#2563eb,#1d4ed8)!important;
+    border-color:rgba(147,197,253,.45)!important;
+    box-shadow:0 4px 14px rgba(37,99,235,.4)!important;
+  }
+  .nav button .ico{
+    width:auto!important;
+    height:auto!important;
+    font-size:12px!important;
+    background:none!important;
+    padding:0!important;
+  }
+  .side-foot{display:none!important}
+  .main{
+    padding:12px 12px 96px!important;
+  }
+  .toolbar{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:8px!important;
+  }
+  .kpis,.four,.five{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:8px!important;
+  }
+  .kpi-card{padding:11px 12px!important}
+  .kpi-value{font-size:18px!important;line-height:1.2!important}
+  .hero{padding:14px!important;gap:10px!important}
+  .hero h2{font-size:20px!important;line-height:1.25!important}
+  .card{padding:12px!important;overflow-x:auto!important}
+  .decision-ribbon{grid-template-columns:1fr!important}
+}
 </style>
 </head>
 <body>
@@ -850,7 +937,7 @@ renderDashboardDimensions=function(k=calc()){renderDashboardDimensionsV2(k);if(w
 /* 初始状态由末尾初始化调用；随后从IndexedDB恢复主数据 */
 setTimeout(()=>restorePrimaryDbV3(),0);
 
-nav.addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(!b)return;document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+b.dataset.page).classList.add('active');setTimeout(renderAll,80)});
+nav.addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(!b)return;document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+b.dataset.page).classList.add('active');if(window.innerWidth<=860){b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});}setTimeout(renderAll,80)});
 periodSeg.addEventListener('click',e=>{const b=e.target.closest('button[data-period]');if(!b)return;periodMode=b.dataset.period;document.querySelectorAll('#periodSeg button').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderAll()});
 ['filterYear','filterMonth','filterUnitOrg','filterRegion','filterStandard','filterCurrency','filterDisplayUnit','simRevenue','simMargin','simExpense','simTax','simCapex'].forEach(id=>{document.addEventListener('input',e=>{if(e.target.id===id)renderAll()});document.addEventListener('change',e=>{if(e.target.id===id)renderAll()})});
 populateFilters();renderAll();
