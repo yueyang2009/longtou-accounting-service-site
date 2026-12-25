@@ -47,14 +47,18 @@ export default function DigitalDashboardPage() {
           <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-24">
             <Link
               href="/cfo-cockpit"
-              className="group mb-12 flex flex-col gap-5 rounded-xl border border-[#0B2C6B]/20 bg-gradient-to-r from-[#071D52] via-[#0D2C6E] to-[#1559D0] p-6 text-white shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl sm:flex-row sm:items-center sm:justify-between sm:p-8"
+              style={{
+                background: "linear-gradient(90deg, #071D52 0%, #0D2C6E 52%, #1559D0 100%)",
+                color: "#FFFFFF",
+              }}
+              className="group mb-12 flex flex-col gap-5 rounded-xl p-6 text-white shadow-lg ring-1 ring-[#0B2C6B]/20 transition hover:-translate-y-0.5 hover:shadow-xl sm:flex-row sm:items-center sm:justify-between sm:p-8"
             >
               <div className="min-w-0">
                 <div className="inline-flex items-center gap-2 rounded-full bg-[#FF8124] px-3 py-0.5 text-[11px] font-bold text-white">
                   旗舰复刻 · 18页 + 数据管理中心
                 </div>
-                <h2 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">集团 CFO 财务总监驾驶舱</h2>
-                <p className="mt-2 max-w-2xl text-sm leading-6 text-white/80">
+                <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">集团 CFO 财务总监驾驶舱</h2>
+                <p className="mt-2 max-w-2xl text-sm leading-6 text-white/85">
                   深海蓝白商务风格 1:1 交互原型：涵盖三表联动、滚动预测、授信与应收联动、13周现金流、债务契约、税务跨境、投资评审、关账合并与风险内控独立复核闭环。
                 </p>
               </div>
