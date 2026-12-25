@@ -90,7 +90,7 @@ export function ComprehensiveBudgetDashboard() {
   const totals = useMemo(() => ({ revenue: rows.reduce((sum, row) => sum + row.revenue, 0), cost: rows.reduce((sum, row) => sum + row.cost, 0), profit: rows.reduce((sum, row) => sum + row.profit, 0), cash: rows.at(-1)?.cash ?? 0 }), [rows]);
   const visibleRows = rows.slice(0, 6);
 
-  return <section className="border-y border-white/10 bg-[#0d1510] py-9 md:py-14">
+  return <section className="section-surface border-y border-white/10 bg-[#0d1510] py-9 md:py-14">
     <div className="mx-auto max-w-7xl px-6">
       <div className="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
         <div><p className="text-sm font-semibold tracking-[.18em] text-[#d9c7a5]">全面预算看板</p><h2 className="mt-3 text-3xl font-bold text-white md:text-4xl">滚动预测，把经营假设变成可讨论的结果</h2></div>

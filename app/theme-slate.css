@@ -136,7 +136,7 @@ html[data-theme="slate"] footer div[class*="bg-[#0a0f0d]"] {
 }
 
 /* ── Hero 大块：深色渐变改浅色渐变 ─────────────────────────── */
-html[data-theme="slate"] section[data-header-theme="dark"],
+html[data-theme="slate"] section[data-header-theme="dark"]:not([data-keep-dark="true"]),
 html[data-theme="slate"] .private-hero,
 html[data-theme="slate"] .annual-band,
 html[data-theme="slate"] .team-orbit-section,
@@ -148,18 +148,18 @@ html[data-theme="slate"] .cinematic-band {
   color: rgb(var(--brand-ink)) !important;
 }
 
-html[data-theme="slate"] section[data-header-theme="dark"] h1,
-html[data-theme="slate"] section[data-header-theme="dark"] h2,
-html[data-theme="slate"] section[data-header-theme="dark"] h3,
+html[data-theme="slate"] section[data-header-theme="dark"]:not([data-keep-dark="true"]) h1,
+html[data-theme="slate"] section[data-header-theme="dark"]:not([data-keep-dark="true"]) h2,
+html[data-theme="slate"] section[data-header-theme="dark"]:not([data-keep-dark="true"]) h3,
 html[data-theme="slate"] .private-hero h1,
 html[data-theme="slate"] .private-hero h2 {
   color: rgb(var(--brand-ink)) !important;
 }
 
-html[data-theme="slate"] section[data-header-theme="dark"] p,
+html[data-theme="slate"] section[data-header-theme="dark"]:not([data-keep-dark="true"]) p,
 html[data-theme="slate"] .private-hero p,
-html[data-theme="slate"] section[data-header-theme="dark"] .text-white,
-html[data-theme="slate"] section[data-header-theme="dark"] [class*="text-white/"] {
+html[data-theme="slate"] section[data-header-theme="dark"]:not([data-keep-dark="true"]) .text-white,
+html[data-theme="slate"] section[data-header-theme="dark"]:not([data-keep-dark="true"]) [class*="text-white/"] {
   color: rgb(var(--brand-body)) !important;
 }
 
@@ -378,7 +378,7 @@ html[data-theme="warm"] footer div[class*="bg-[#0a0f0d]"] {
 }
 
 /* ── Hero 大块：深色渐变改浅色渐变 ─────────────────────────── */
-html[data-theme="warm"] section[data-header-theme="dark"],
+html[data-theme="warm"] section[data-header-theme="dark"]:not([data-keep-dark="true"]),
 html[data-theme="warm"] .private-hero,
 html[data-theme="warm"] .annual-band,
 html[data-theme="warm"] .team-orbit-section,
@@ -393,18 +393,18 @@ html[data-theme="warm"] .cinematic-band {
   color: rgb(var(--brand-ink)) !important;
 }
 
-html[data-theme="warm"] section[data-header-theme="dark"] h1,
-html[data-theme="warm"] section[data-header-theme="dark"] h2,
-html[data-theme="warm"] section[data-header-theme="dark"] h3,
+html[data-theme="warm"] section[data-header-theme="dark"]:not([data-keep-dark="true"]) h1,
+html[data-theme="warm"] section[data-header-theme="dark"]:not([data-keep-dark="true"]) h2,
+html[data-theme="warm"] section[data-header-theme="dark"]:not([data-keep-dark="true"]) h3,
 html[data-theme="warm"] .private-hero h1,
 html[data-theme="warm"] .private-hero h2 {
   color: rgb(var(--brand-ink)) !important;
 }
 
-html[data-theme="warm"] section[data-header-theme="dark"] p,
+html[data-theme="warm"] section[data-header-theme="dark"]:not([data-keep-dark="true"]) p,
 html[data-theme="warm"] .private-hero p,
-html[data-theme="warm"] section[data-header-theme="dark"] .text-white,
-html[data-theme="warm"] section[data-header-theme="dark"] [class*="text-white/"] {
+html[data-theme="warm"] section[data-header-theme="dark"]:not([data-keep-dark="true"]) .text-white,
+html[data-theme="warm"] section[data-header-theme="dark"]:not([data-keep-dark="true"]) [class*="text-white/"] {
   color: rgb(var(--brand-body)) !important;
 }
 

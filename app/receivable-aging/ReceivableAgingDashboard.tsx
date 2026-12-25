@@ -133,7 +133,7 @@ export function ReceivableAgingDashboard() {
   return (
     <main className="overflow-x-hidden bg-[#070d0a] text-white">
       <section
-        data-header-theme="dark"
+        data-header-theme="dark" data-keep-dark="true"
         className="relative overflow-hidden border-b border-white/10 bg-[radial-gradient(circle_at_82%_15%,rgba(224,90,71,.22),transparent_32%),radial-gradient(circle_at_18%_85%,rgba(217,199,165,.14),transparent_35%),linear-gradient(135deg,#070d0a,#0f1c15_55%,#09120e)]"
       >
         <div

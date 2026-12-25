@@ -2415,7 +2415,7 @@ body::after {
 .hero-base,
 section.bg-brand-soft,
 section.bg-brand-paper,
-section:not(.private-hero):not(.annual-band):not(.team-orbit-section):not(.section-surface) {
+section:not(.private-hero):not(.annual-band):not(.team-orbit-section):not(.section-surface):not([data-header-theme="dark"]) {
   background: transparent !important;
 }
 

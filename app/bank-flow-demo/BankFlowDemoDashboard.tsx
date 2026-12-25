@@ -35,7 +35,7 @@ export function BankFlowDemoDashboard() {
   return (
     <main className="overflow-x-hidden bg-[#070d0a] text-white">
       <section
-        data-header-theme="dark"
+        data-header-theme="dark" data-keep-dark="true"
         className="relative overflow-hidden border-b border-white/10 bg-[radial-gradient(circle_at_80%_18%,rgba(79,184,136,.2),transparent_32%),radial-gradient(circle_at_20%_85%,rgba(217,199,165,.16),transparent_35%),linear-gradient(135deg,#070d0a,#0e1e17_58%,#08120d)]"
       >
         <div

@@ -49,7 +49,7 @@ export function ProjectMarginDashboard() {
 
   return (
     <main className="overflow-x-hidden bg-[#070d0a] text-white">
-      <section data-header-theme="dark" className="relative overflow-hidden border-b border-white/10 bg-[radial-gradient(circle_at_80%_15%,rgba(224,90,71,.2),transparent_32%),linear-gradient(135deg,#070d0a,#101d16_58%,#09120e)]">
+      <section data-header-theme="dark" data-keep-dark="true" className="relative overflow-hidden border-b border-white/10 bg-[radial-gradient(circle_at_80%_15%,rgba(224,90,71,.2),transparent_32%),linear-gradient(135deg,#070d0a,#101d16_58%,#09120e)]">
         <div className="pointer-events-none absolute inset-0 opacity-[0.07]" style={{ backgroundImage: "linear-gradient(rgba(217,199,165,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(217,199,165,.5) 1px, transparent 1px)", backgroundSize: "48px 48px" }} />
         <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-10 sm:px-6 md:pb-20 md:pt-16">
           <Link href="/digital-dashboard" className="inline-flex items-center gap-2 text-xs font-medium tracking-[.14em] text-[#d9c7a5]/80 hover:text-[#f2e2c2]">

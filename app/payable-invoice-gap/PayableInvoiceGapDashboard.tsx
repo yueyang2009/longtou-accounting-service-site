@@ -37,7 +37,7 @@ export function PayableInvoiceGapDashboard() {
   return (
     <main className="overflow-x-hidden bg-[#070d0a] text-white">
       <section
-        data-header-theme="dark"
+        data-header-theme="dark" data-keep-dark="true"
         className="relative overflow-hidden border-b border-white/10 bg-[radial-gradient(circle_at_80%_20%,rgba(224,90,71,.24),transparent_34%),radial-gradient(circle_at_15%_80%,rgba(217,199,165,.12),transparent_35%),linear-gradient(135deg,#070d0a,#131d17_58%,#0a120d)]"
       >
         <div

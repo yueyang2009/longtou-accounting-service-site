@@ -14,7 +14,7 @@ export default function BudgetManagementPage() {
     <div className="min-h-screen bg-brand-paper">
       <HomeHeader />
       <main>
-        <section data-header-theme="dark" className="border-b border-white/10 bg-[#101713] text-white">
+        <section data-header-theme="dark" data-keep-dark="true" className="border-b border-white/10 bg-[#101713] text-white">
           <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 md:grid-cols-[1.1fr_.9fr] md:py-24">
             <div>
               <h1 className="text-4xl font-bold leading-tight md:text-5xl">全面预算<br />让每一步经营有据可依</h1>
