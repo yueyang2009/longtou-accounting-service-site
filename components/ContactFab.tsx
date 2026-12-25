@@ -12,7 +12,8 @@ export function ContactFab() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
-  if (pathname?.replace(/\/+$/, "") === "/contact") return null;
+  const clean = (pathname ?? "").replace(/\/+$/, "");
+  if (clean === "/contact" || clean === "/cfo-cockpit") return null;
 
   return (
     <div className="contact-fab">

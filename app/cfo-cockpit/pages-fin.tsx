@@ -153,9 +153,9 @@ export function Page13({ snap, openModal }: PageCtx) {
             <Badge tone="orange">1项接近红线</Badge>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[460px] text-left text-xs">
+            <table className="w-full min-w-[540px] text-left text-xs">
               <thead>
-                <tr className="border-b border-[#DCE6F4] bg-[#F4F8FD] text-[#475569]">
+                <tr className="border-b border-[#DCE6F4] bg-[#F4F8FD] text-[#475569] whitespace-nowrap">
                   <th className="px-2.5 py-2">借款主体</th>
                   <th className="px-2 py-2">合同</th>
                   <th className="px-2 py-2">指标</th>
@@ -165,7 +165,7 @@ export function Page13({ snap, openModal }: PageCtx) {
                   <th className="px-2 py-2">状态</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EEF2F7]">
+              <tbody className="divide-y divide-[#EEF2F7] whitespace-nowrap">
                 {snap.covenants.map((c) => (
                   <tr key={c.code} className="hover:bg-[#F8FBFF]">
                     <td className="px-2.5 py-2.5 font-semibold text-[#071D52]">{c.entity}</td>

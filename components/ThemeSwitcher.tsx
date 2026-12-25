@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 /**
  * 网站配色切换（2026-11-09，2026-11-09 晚增加第三套，2026-11-09 晚改默认为暖白）
@@ -42,6 +43,7 @@ function applyTheme(t: ThemeKey) {
 }
 
 export function ThemeSwitcher() {
+  const pathname = usePathname();
   const [theme, setTheme] = useState<ThemeKey>(DEFAULT_THEME);
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
@@ -71,6 +73,7 @@ export function ThemeSwitcher() {
   };
 
   if (!ready) return null;
+  if ((pathname ?? "").replace(/\/+$/, "") === "/cfo-cockpit") return null;
 
   const isDark = theme === "dark";
 

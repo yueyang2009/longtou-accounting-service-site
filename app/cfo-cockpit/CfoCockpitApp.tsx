@@ -342,8 +342,8 @@ export function CfoCockpitApp() {
 
       {/* 右侧主内容区 */}
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* 顶部栏 */}
-        <header className="sticky top-0 z-30 border-b border-[#DCE6F4] bg-white/95 px-3 py-2.5 backdrop-blur sm:px-5">
+        {/* 顶部栏（用 role="banner" 隔离主站 theme-slate.css 对 header/button 的全局覆写） */}
+        <div role="banner" className="sticky top-0 z-30 border-b border-[#DCE6F4] bg-white/95 px-3 py-2.5 backdrop-blur sm:px-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2">
               <button
@@ -430,7 +430,7 @@ export function CfoCockpitApp() {
               <span className="rounded-md border border-[#FDBA74] bg-[#FFF7ED] px-2 py-1 text-[10.5px] font-bold text-[#C2410C]">示例数据</span>
             </div>
           </div>
-        </header>
+        </div>
 
         {/* 主内容区域 */}
         <main className={`mx-auto w-full flex-1 px-3 py-4 sm:px-5 ${viewMode === "report" ? "max-w-[1440px]" : "max-w-[1600px]"}`}>
@@ -473,11 +473,11 @@ export function CfoCockpitApp() {
           {renderPage()}
         </main>
 
-        {/* 页脚 */}
-        <footer className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#DCE6F4] bg-white px-4 py-2.5 text-[11px] text-[#64748B] sm:px-5">
+        {/* 页脚（用 role="contentinfo" 隔离主站 theme-slate.css 对 footer 的全局覆写） */}
+        <div role="contentinfo" className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#DCE6F4] bg-white px-4 py-2.5 text-[11px] text-[#64748B] sm:px-5">
           <span>示例数据（华衡集团·虚构）｜ 仅本地浏览器保存 · 未接真实 ERP / 银行 ｜ {snap.meta.version}</span>
           <span className="font-mono font-bold text-[#071D52] tabular-nums">{pageNumLabel}</span>
-        </footer>
+        </div>
       </div>
 
       {/* 下钻详情弹窗 */}
