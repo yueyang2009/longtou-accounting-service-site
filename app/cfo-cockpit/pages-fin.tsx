@@ -53,7 +53,7 @@ export function Page13({ snap, openModal }: PageCtx) {
     { label: "31–60天", value: 2.3, urgent: true },
     { label: "61–90天", value: 2.55, urgent: true },
     { label: "91–365天", value: 4.6, urgent: false },
-    { label: "365天以上", value: 12.0, urgent: false },
+    { label: "365天+", value: 12.0, urgent: false },
   ];
   const totalDebt = +buckets.reduce((s, b) => s + b.value, 0).toFixed(2);
   const maxB = 12.5;
@@ -77,9 +77,9 @@ export function Page13({ snap, openModal }: PageCtx) {
             </div>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-[1.5fr_1fr]">
-            <div className="overflow-x-auto">
-              <div className="flex min-w-[340px] items-end gap-3 pt-6 pb-2" style={{ height: 210 }}>
+          <div className="grid gap-4 md:grid-cols-[1.65fr_1fr]">
+            <div>
+              <div className="flex items-end gap-2 pt-6 pb-2" style={{ height: 210 }}>
                 {buckets.map((b) => {
                   const pct = Math.max(8, (b.value / maxB) * 100);
                   return (
