@@ -45,6 +45,24 @@ export default function DigitalDashboardPage() {
 
         <section className="section-surface bg-[#f6f2e9] text-[#172019]">
           <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-24">
+            <Link
+              href="/cfo-cockpit"
+              className="group mb-12 flex flex-col gap-5 rounded-xl border border-[#0B2C6B]/20 bg-gradient-to-r from-[#071D52] via-[#0D2C6E] to-[#1559D0] p-6 text-white shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl sm:flex-row sm:items-center sm:justify-between sm:p-8"
+            >
+              <div className="min-w-0">
+                <div className="inline-flex items-center gap-2 rounded-full bg-[#FF8124] px-3 py-0.5 text-[11px] font-bold text-white">
+                  旗舰复刻 · 18页 + 数据管理中心
+                </div>
+                <h2 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">集团 CFO 财务总监驾驶舱</h2>
+                <p className="mt-2 max-w-2xl text-sm leading-6 text-white/80">
+                  深海蓝白商务风格 1:1 交互原型：涵盖三表联动、滚动预测、授信与应收联动、13周现金流、债务契约、税务跨境、投资评审、关账合并与风险内控独立复核闭环。
+                </p>
+              </div>
+              <span className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-bold text-[#071D52] transition group-hover:bg-[#FF8124] group-hover:text-white">
+                立即体验驾驶舱 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </Link>
+
             <div className="mb-6">
               <p className="text-xs font-semibold tracking-[.18em] text-[#6f5d3a]">基础决策展示</p>
               <h2 className="mt-1.5 text-2xl font-bold text-[#172019] md:text-3xl">6 大战略与财务核心视图</h2>
