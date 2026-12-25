@@ -85,6 +85,7 @@ export const siteNavLinks: SiteNavLink[] = [
   { href: "/cases", label: "案例" },
   { href: "/about", label: "关于" },
   { href: "/team", label: "团队" },
+  { href: "/manuals", label: "实操手册" },
   { href: "/blog", label: "文章" }
 ];
 
