@@ -7,7 +7,7 @@ export function BackToHomeBtn() {
   const pathname = usePathname();
   // 首页不显示；联系页有表单要填，悬浮球会压住输入框，也不显示
   const clean = (pathname ?? "").replace(/\/+$/, "");
-  if (clean === "" || clean === "/" || clean === "/equity-structure" || clean === "/contact" || clean === "/cfo-cockpit") return null;
+  if (clean === "" || clean === "/" || clean === "/equity-structure" || clean === "/contact" || clean === "/cfo-cockpit" || clean === "/treasury-cockpit") return null;
 
   return (
     <nav aria-label="快捷返回">

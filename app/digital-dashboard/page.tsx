@@ -45,27 +45,51 @@ export default function DigitalDashboardPage() {
 
         <section className="section-surface bg-[#f6f2e9] text-[#172019]">
           <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-24">
-            <Link
-              href="/cfo-cockpit"
-              style={{
-                background: "linear-gradient(90deg, #071D52 0%, #0D2C6E 52%, #1559D0 100%)",
-                color: "#FFFFFF",
-              }}
-              className="group mb-12 flex flex-col gap-5 rounded-xl p-6 text-white shadow-lg ring-1 ring-[#0B2C6B]/20 transition hover:-translate-y-0.5 hover:shadow-xl sm:flex-row sm:items-center sm:justify-between sm:p-8"
-            >
-              <div className="min-w-0">
-                <div className="inline-flex items-center gap-2 rounded-full bg-[#FF8124] px-3 py-0.5 text-[11px] font-bold text-white">
-                  旗舰复刻 · 18页 + 数据管理中心
+            <div className="mb-12 grid gap-4 lg:grid-cols-2">
+              <Link
+                href="/cfo-cockpit"
+                style={{
+                  background: "linear-gradient(90deg, #071D52 0%, #0D2C6E 52%, #1559D0 100%)",
+                  color: "#FFFFFF",
+                }}
+                className="group flex flex-col justify-between gap-4 rounded-xl p-6 text-white shadow-lg ring-1 ring-[#0B2C6B]/20 transition hover:-translate-y-0.5 hover:shadow-xl sm:p-7"
+              >
+                <div className="min-w-0">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-[#FF8124] px-3 py-0.5 text-[11px] font-bold text-white">
+                    旗舰复刻 · 18页 + 数据管理中心
+                  </div>
+                  <h2 className="mt-3 text-xl font-extrabold tracking-tight text-white sm:text-2xl">集团 CFO 财务总监驾驶舱</h2>
+                  <p className="mt-2 text-sm leading-6 text-white/85">
+                    涵盖三表联动、滚动预测、授信应收联动、债务契约、税务跨境、投资评审、关账合并与风险内控闭环。
+                  </p>
                 </div>
-                <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">集团 CFO 财务总监驾驶舱</h2>
-                <p className="mt-2 max-w-2xl text-sm leading-6 text-white/85">
-                  深海蓝白商务风格 1:1 交互原型：涵盖三表联动、滚动预测、授信与应收联动、13周现金流、债务契约、税务跨境、投资评审、关账合并与风险内控独立复核闭环。
-                </p>
-              </div>
-              <span className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-bold text-[#071D52] transition group-hover:bg-[#FF8124] group-hover:text-white">
-                立即体验驾驶舱 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </span>
-            </Link>
+                <span className="inline-flex w-fit items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-bold text-[#071D52] transition group-hover:bg-[#FF8124] group-hover:text-white">
+                  立即体验驾驶舱 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </Link>
+
+              <Link
+                href="/treasury-cockpit"
+                style={{
+                  background: "linear-gradient(120deg, #0B1F3A 0%, #0F3D66 55%, #0EA5A4 100%)",
+                  color: "#FFFFFF",
+                }}
+                className="group flex flex-col justify-between gap-4 rounded-xl p-6 text-white shadow-lg ring-1 ring-[#0B1F3A]/20 transition hover:-translate-y-0.5 hover:shadow-xl sm:p-7"
+              >
+                <div className="min-w-0">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-[#16A34A] px-3 py-0.5 text-[11px] font-bold text-white">
+                    新增上线 · 12页资金司库工作台
+                  </div>
+                  <h2 className="mt-3 text-xl font-extrabold tracking-tight text-white sm:text-2xl">集团资金与现金流管理工作台</h2>
+                  <p className="mt-2 text-sm leading-6 text-white/85">
+                    覆盖资金驾驶舱、账户集中管理、13周/12个月动态情景预测、营运资金 CCC、融资到期墙、资金池调度与预算偏差桥。
+                  </p>
+                </div>
+                <span className="inline-flex w-fit items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-bold text-[#0B1F3A] transition group-hover:bg-[#16A34A] group-hover:text-white">
+                  进入资金工作台 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </Link>
+            </div>
 
             <div className="mb-6">
               <p className="text-xs font-semibold tracking-[.18em] text-[#6f5d3a]">基础决策展示</p>

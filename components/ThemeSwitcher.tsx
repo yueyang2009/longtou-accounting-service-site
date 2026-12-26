@@ -73,7 +73,8 @@ export function ThemeSwitcher() {
   };
 
   if (!ready) return null;
-  if ((pathname ?? "").replace(/\/+$/, "") === "/cfo-cockpit") return null;
+  const clean = (pathname ?? "").replace(/\/+$/, "");
+  if (clean === "/cfo-cockpit" || clean === "/treasury-cockpit") return null;
 
   const isDark = theme === "dark";
 

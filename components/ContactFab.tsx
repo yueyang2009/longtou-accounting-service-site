@@ -13,7 +13,7 @@ export function ContactFab() {
   const pathname = usePathname();
 
   const clean = (pathname ?? "").replace(/\/+$/, "");
-  if (clean === "/contact" || clean === "/cfo-cockpit") return null;
+  if (clean === "/contact" || clean === "/cfo-cockpit" || clean === "/treasury-cockpit") return null;
 
   return (
     <div className="contact-fab">
